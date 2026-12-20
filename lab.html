@@ -8,7 +8,7 @@ const out=document.getElementById('out');const log=t=>{out.textContent+='\n'+t};
 const SONGS=[
  {k:'blue',it:'mr blue sky electric light orchestra',dz:'artist:"electric light orchestra" track:"mr. blue sky"',
   sp:{'sp-outoftheblue':'686df25e650b454433fda8beedbdfd0140967c65','sp-alloverworld':'3edb9608ec44b58e8e991c6fc00dfdc32f4155db','sp-pubsongs':'2c3de8db9c9e07197796cafd81adc9eae8b3a25a','sp-feelgood':'0c237d29f4d75442f2aa6cfd616861c22e25045a','sp-driving':'17df05e38de9b2ad8e0245bf1fe17f8061e71342','sp-essential':'1917b649ec72fd0cba839f14c28b6f4df1d124cb','sp-2012':'e8998b6f82ef2cdf8d7bb4027eec22ad92af4733'}},
- {k:'thrill',it:'shoot to thrill ac/dc',dz:'artist:"ac/dc" track:"shoot to thrill"',
+ {k:'thrill',it:'shoot to thrill ac/dc',dz:'shoot to thrill ac dc',
   sp:{'sp-backinblack':'c39d0343790bfca0d23caf3678e17b657afbdfbc','sp-ironman2':'b0dc4fd58b122e7c2ac92c74d69f2b73294a4dd2'}}
 ];
 const BAD=/tribute|backed in black|red wine|hit me hard|live/i;
@@ -21,15 +21,17 @@ for(const S of SONGS){
   try{const d=await jsonp('https://api.deezer.com/search?q='+encodeURIComponent(S.dz)+'&output=jsonp&limit=12');
     for(const r of d.data||[]){if(!BAD.test(r.title+' '+r.album.title)&&r.preview)cands.push({song:S.k,name:'dz-'+r.album.title.slice(0,22)+' '+r.id+' '+r.duration+'s',url:r.preview})}}catch(e){log('deezer err')}
 }
-const keep=/sp-outoftheblue|sp-essential|sp-alloverworld|sp-driving|sp-2012|it-Out of the Blue|it-Mr\. Blue Sky|dz-The Best Of ELO|sp-backinblack|sp-ironman2|it-Back In Black|it-Iron Man 2/;
-const reps=cands.filter(c=>keep.test(c.name));
-log('reps '+reps.length);reps.forEach(c=>log(c.song+' '+c.name+' '+c.url));
-log('cargando whisper-small…');
+const reps=cands.filter(c=>c.song==='thrill'||/sp-outoftheblue|it-Out of the Blue/.test(c.name));
+log('reps '+reps.length);
 const {pipeline}=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.1.2');
 const asr=await pipeline('automatic-speech-recognition','Xenova/whisper-small.en');
 log('listo');
-for(const c of reps){try{const r=await fetch(c.url);const b=await r.arrayBuffer();const ctx=new OfflineAudioContext(1,16000*35,16000);const buf=await ctx.decodeAudioData(b);
-  const out2=await asr(buf.getChannelData(0),{return_timestamps:true,chunk_length_s:30});
-  log('\n### '+c.song+' | '+c.name+' | '+buf.duration.toFixed(1)+'s\n'+((out2.chunks||[]).map(x=>'['+(x.timestamp[0]??0).toFixed(0)+'] '+x.text.trim()).join(' / ')||out2.text||'(vacío)'))}catch(e){log('\n### '+c.name+' ERR '+e.message)}}
+for(const c of reps){try{const r=await fetch(c.url);const b=await r.arrayBuffer();
+  const ctx=new OfflineAudioContext(1,16000*35,16000);const raw=await ctx.decodeAudioData(b);
+  const d=raw.getChannelData(0);const rms=[];for(let t=0;t<Math.floor(raw.duration);t++){let s2=0;for(let i=t*16000;i<(t+1)*16000;i++)s2+=d[i]*d[i];rms.push(Math.round(100*Math.sqrt(s2/16000)))}
+  // filtro de voz
+  const oc=new OfflineAudioContext(1,raw.length,16000);const src=oc.createBufferSource();src.buffer=raw;const hp=oc.createBiquadFilter();hp.type='highpass';hp.frequency.value=250;const lp=oc.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3800;src.connect(hp);hp.connect(lp);lp.connect(oc.destination);src.start();const f=await oc.startRendering();
+  const o=await asr(f.getChannelData(0),{return_timestamps:true,chunk_length_s:30});
+  log('\n### '+c.song+' | '+c.name+' | '+raw.duration.toFixed(1)+'s\nRMS/s: '+rms.join(' ')+'\n'+((o.chunks||[]).map(x=>'['+(x.timestamp[0]??0).toFixed(0)+'] '+x.text.trim()).join(' / ')||o.text||'(vacío)'))}catch(e){log('\n### '+c.name+' ERR '+e.message)}}
 log('\nFIN');
 </script></body></html>
