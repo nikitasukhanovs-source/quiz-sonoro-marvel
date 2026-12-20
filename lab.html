@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>lab</title>
+<style>body{font:13px/1.4 monospace;background:#111;color:#eee;padding:10px}pre{white-space:pre-wrap}</style></head>
+<body><h3>lab</h3><pre id="out">cargando…</pre>
+<script type="module">
+const out=document.getElementById('out');const log=t=>{out.textContent+='\n'+t};out.textContent='';
+const SONGS=[
+ {k:'blue',it:'mr blue sky electric light orchestra',dz:'artist:"electric light orchestra" track:"mr. blue sky"',
+  sp:{'sp-outoftheblue':'686df25e650b454433fda8beedbdfd0140967c65','sp-alloverworld':'3edb9608ec44b58e8e991c6fc00dfdc32f4155db','sp-pubsongs':'2c3de8db9c9e07197796cafd81adc9eae8b3a25a','sp-feelgood':'0c237d29f4d75442f2aa6cfd616861c22e25045a','sp-guilty':'b8936e39e4bcec3237f6b6e92d36e4bdf5c0b458','sp-driving':'17df05e38de9b2ad8e0245bf1fe17f8061e71342','sp-essential':'1917b649ec72fd0cba839f14c28b6f4df1d124cb'}},
+ {k:'thrill',it:'shoot to thrill ac/dc',dz:'artist:"ac/dc" track:"shoot to thrill"',
+  sp:{'sp-backinblack':'c39d0343790bfca0d23caf3678e17b657afbdfbc','sp-ironman2':'b0dc4fd58b122e7c2ac92c74d69f2b73294a4dd2','sp-bonfire':'cfffe63ac5d5bbc71c201d91a6a25b629822b1f4'}}
+];
+let n=0;const jsonp=url=>new Promise((res,rej)=>{const cb='__cb'+(n++);window[cb]=d=>{res(d);delete window[cb];s.remove()};const s=document.createElement('script');s.src=url+(url.includes('?')?'&':'?')+'callback='+cb;s.onerror=()=>rej(new Error('jsonp '+url));document.head.appendChild(s);setTimeout(()=>rej(new Error('timeout')),15000)});
+const cands=[];
+for(const S of SONGS){
+  for(const [name,h] of Object.entries(S.sp))cands.push({song:S.k,name,url:'https://p.scdn.co/mp3-preview/'+h});
+  try{const d=await jsonp('https://itunes.apple.com/search?term='+encodeURIComponent(S.it)+'&entity=song&limit=12&country=es');
+    for(const r of d.results||[]){if(!/live|2012|version|remix/i.test(r.trackName+' '+r.collectionName)&&r.previewUrl)cands.push({song:S.k,name:'it-'+r.collectionName.slice(0,30)+' ['+r.trackId+'] '+Math.round(r.trackTimeMillis/1000)+'s',url:r.previewUrl})}
+  }catch(e){log('itunes err '+S.k+' '+e.message)}
+  try{const d=await jsonp('https://api.deezer.com/search?q='+encodeURIComponent(S.dz)+'&output=jsonp&limit=12');
+    for(const r of d.data||[]){if(!/live|2012|version|remix/i.test(r.title+' '+r.album.title)&&r.preview)cands.push({song:S.k,name:'dz-'+r.album.title.slice(0,30)+' ['+r.id+'] '+r.duration+'s',url:r.preview})}
+  }catch(e){log('deezer err '+S.k+' '+e.message)}
+}
+log('candidatos: '+cands.length);
+for(const c of cands)log(c.song+' | '+c.name);
+log('\ncargando whisper…');
+const {pipeline}=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.1.2');
+const asr=await pipeline('automatic-speech-recognition','Xenova/whisper-base.en');
+log('whisper listo');
+const decode=async url=>{const r=await fetch(url);if(!r.ok)throw new Error('http '+r.status);const b=await r.arrayBuffer();
+  const ctx=new OfflineAudioContext(1,16000*40,16000);const buf=await ctx.decodeAudioData(b);const d=buf.getChannelData(0);
+  return {d,dur:buf.duration}};
+for(const c of cands){
+  try{const {d,dur}=await decode(c.url);
+    let e0=0;for(let i=0;i<16000*0.5&&i<d.length;i++)e0+=d[i]*d[i];e0=Math.sqrt(e0/8000);
+    const r=await asr(d,{return_timestamps:true,chunk_length_s:30});
+    const ch=(r.chunks||[]).map(x=>'['+x.timestamp[0]?.toFixed(0)+'s] '+x.text.trim()).join(' / ');
+    log('\n### '+c.song+' | '+c.name+' | dur '+dur.toFixed(1)+'s | rms0 '+e0.toFixed(3)+'\n'+(ch||r.text));
+  }catch(e){log('\n### '+c.song+' | '+c.name+' | ERROR '+e.message)}
+}
+log('\nFIN');
+</script></body></html>
