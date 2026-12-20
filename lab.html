@@ -21,20 +21,15 @@ for(const S of SONGS){
   try{const d=await jsonp('https://api.deezer.com/search?q='+encodeURIComponent(S.dz)+'&output=jsonp&limit=12');
     for(const r of d.data||[]){if(!BAD.test(r.title+' '+r.album.title)&&r.preview)cands.push({song:S.k,name:'dz-'+r.album.title.slice(0,22)+' '+r.id+' '+r.duration+'s',url:r.preview})}}catch(e){log('deezer err')}
 }
-const SR=11025,HOP=256,FPS=SR/HOP;
-async function feat(url){const r=await fetch(url);const b=await r.arrayBuffer();const ctx=new OfflineAudioContext(1,SR*35,SR);const buf=await ctx.decodeAudioData(b);
-  const d=buf.getChannelData(0);const nf=Math.floor(d.length/HOP);const e=new Float32Array(nf);
-  for(let f=0;f<nf;f++){let s=0;for(let i=f*HOP+1;i<(f+1)*HOP;i++){const x=d[i]-d[i-1];s+=x*x}e[f]=Math.log(1+1000*s/HOP)}
-  const o=new Float32Array(nf);for(let f=1;f<nf;f++)o[f]=Math.max(0,e[f]-e[f-1]);
-  let m=0;for(const v of o)m+=v;m/=nf;let sd=0;for(const v of o)sd+=(v-m)**2;sd=Math.sqrt(sd/nf)||1;for(let f=0;f<nf;f++)o[f]=(o[f]-m)/sd;
-  return {o,dur:buf.duration}}
-for(const c of cands){try{Object.assign(c,await feat(c.url))}catch(e){c.err=e.message}}
-log('candidatos: '+cands.length);
-cands.forEach((c,i)=>log(i+' '+c.song+' '+c.name+(c.err?' ERR '+c.err:' dur '+c.dur.toFixed(1))));
-function xc(a,b){let best=-1,bl=0;const L=Math.round(32*FPS);for(let lag=-L;lag<=L;lag++){let s=0,k=0;const i0=Math.max(0,-lag),i1=Math.min(a.length,b.length-lag);if(i1-i0<6*FPS)continue;for(let i=i0;i<i1;i++){s+=a[i]*b[i+lag]}k=i1-i0;const sc=s/k;if(sc>best){best=sc;bl=lag}}return [best,bl/FPS]}
-// a[i] ~ b[i+lag]  => contenido de a en t aparece en b en t+lag  => inicio de a = inicio de b + lag
-log('\nPares (score>0.35). "A empieza X s despues que B" si X>0');
-for(const song of ['blue','thrill']){const cs=cands.filter(c=>c.song===song&&c.o);
-  for(let i=0;i<cs.length;i++)for(let j=i+1;j<cs.length;j++){const [s,l]=xc(cs[i].o,cs[j].o);if(s>0.35)log(song+': '+cs[i].name+' vs '+cs[j].name+' score '+s.toFixed(2)+' -> A empieza '+l.toFixed(1)+'s despues que B')}}
+const keep=/sp-outoftheblue|sp-essential|sp-alloverworld|sp-driving|sp-2012|it-Out of the Blue|it-Mr\. Blue Sky|dz-The Best Of ELO|sp-backinblack|sp-ironman2|it-Back In Black|it-Iron Man 2/;
+const reps=cands.filter(c=>keep.test(c.name));
+log('reps '+reps.length);reps.forEach(c=>log(c.song+' '+c.name+' '+c.url));
+log('cargando whisper-small…');
+const {pipeline}=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.1.2');
+const asr=await pipeline('automatic-speech-recognition','Xenova/whisper-small.en');
+log('listo');
+for(const c of reps){try{const r=await fetch(c.url);const b=await r.arrayBuffer();const ctx=new OfflineAudioContext(1,16000*35,16000);const buf=await ctx.decodeAudioData(b);
+  const out2=await asr(buf.getChannelData(0),{return_timestamps:true,chunk_length_s:30});
+  log('\n### '+c.song+' | '+c.name+' | '+buf.duration.toFixed(1)+'s\n'+((out2.chunks||[]).map(x=>'['+(x.timestamp[0]??0).toFixed(0)+'] '+x.text.trim()).join(' / ')||out2.text||'(vacío)'))}catch(e){log('\n### '+c.name+' ERR '+e.message)}}
 log('\nFIN');
 </script></body></html>
