@@ -13,9 +13,9 @@
 <meta property="og:description" content="Escucha la canción y adivina en qué película de Marvel suena.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bangers&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#07070a;--p2:#16161c;--line:rgba(255,255,255,.09);--ink:#f6f3ee;--mute:#a7a2ad;--red:#e3242b;--red2:#ff4146;--gold:#dcb65c;--ok:#2ed47a;--bad:#ff4a4f;--r:20px;--disp:'Anton',Impact,'Arial Narrow',sans-serif;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
+:root{--bg:#0b0a0c;--p2:#17141a;--line:rgba(246,239,227,.14);--ink:#f6efe3;--mute:#b9b0a3;--red:#c8102e;--red2:#ff3b48;--gold:#e9c46a;--cream:#f6efe3;--comic:'Bangers',Impact,sans-serif;--ok:#2ed47a;--bad:#ff4a4f;--r:20px;--disp:'Anton',Impact,'Arial Narrow',sans-serif;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html{background:var(--bg)}
 body{margin:0;min-height:100svh;color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
@@ -33,11 +33,10 @@ h1,h2,h3{margin:0;font-weight:400}
 <body>
 
 <style>
-.bgfx{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:radial-gradient(120% 60% at 50% -12%,rgba(227,36,43,.30),transparent 62%),radial-gradient(70% 45% at 105% 105%,rgba(220,182,92,.12),transparent 60%),var(--bg)}
-.bgfx i{position:absolute;top:-30%;width:38vmax;height:160%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.045),transparent);transform:rotate(18deg);animation:beam 14s ease-in-out infinite alternate}
-.bgfx i:nth-child(2){left:55%;animation-duration:19s;animation-delay:-6s;opacity:.7}
-@keyframes beam{from{transform:translateX(-30vw) rotate(18deg)}to{transform:translateX(40vw) rotate(10deg)}}
-.bgfx::after{content:'';position:absolute;inset:0;opacity:.08;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.bgfx{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:#0b0a0c url(img/fondo.jpg) center top/cover no-repeat}
+.bgfx::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,10,12,.30) 0%,rgba(11,10,12,.74) 34%,rgba(11,10,12,.92) 66%,#0b0a0c 100%)}
+.bgfx::after{content:'';position:absolute;inset:0;opacity:.45;background-image:radial-gradient(rgba(233,196,106,.2) 1px,transparent 1.5px);background-size:7px 7px}
+.bgfx i{display:none}
 body::before{content:'';position:fixed;inset:0;z-index:40;pointer-events:none;opacity:0}
 body.f-ok::before{background:radial-gradient(70% 55% at 50% 60%,rgba(46,212,122,.30),transparent 70%);animation:flash .9s ease-out}
 body.f-ko::before{background:radial-gradient(70% 55% at 50% 60%,rgba(255,74,79,.30),transparent 70%);animation:flash .9s ease-out}
@@ -45,12 +44,12 @@ body.f-ko::before{background:radial-gradient(70% 55% at 50% 60%,rgba(255,74,79,.
 #fx{position:fixed;inset:0;width:100%;height:100%;z-index:70;pointer-events:none}
 .scr{display:none;flex-direction:column;min-height:100svh;max-width:640px;margin:0 auto;padding:calc(18px + var(--st)) 18px calc(28px + var(--sb))}
 .scr.on{display:flex;animation:up .6s cubic-bezier(.2,.7,.2,1)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 28px;border-radius:999px;font-weight:700;font-size:17px;transition:transform .15s,box-shadow .25s,background .25s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 24px;border-radius:14px;font-weight:700;font-size:16px;transition:transform .15s,box-shadow .25s,background .25s}
 .btn:active{transform:scale(.96)}
-.red{color:#fff;background:linear-gradient(180deg,#f43a40,#c3141b);box-shadow:0 14px 34px -10px rgba(227,36,43,.75),inset 0 1px 0 rgba(255,255,255,.28)}
-.red:hover{box-shadow:0 18px 40px -8px rgba(227,36,43,.9),inset 0 1px 0 rgba(255,255,255,.28)}
-.ghost{border:1px solid var(--line);background:rgba(255,255,255,.04);font-weight:600}
-.ghost:hover{background:rgba(255,255,255,.08)}
+.red{color:var(--cream);background:var(--red);font:21px/1 var(--disp);letter-spacing:.06em;text-transform:uppercase;box-shadow:inset 0 0 0 2px rgba(0,0,0,.3),4px 4px 0 var(--gold)}
+.red:hover{background:#d8183a}
+.ghost{border:1.5px solid rgba(246,239,227,.28);background:rgba(11,10,12,.6);font-weight:600}
+.ghost:hover{background:rgba(23,20,26,.9)}
 .wide{width:100%}
 .svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 </style>
@@ -76,17 +75,31 @@ body.f-ko::before{background:radial-gradient(70% 55% at 50% 60%,rgba(255,74,79,.
 .brand{display:flex;align-items:center;justify-content:center;gap:10px;font:15px/1 var(--disp);letter-spacing:.08em;text-transform:uppercase;color:#e9e4dc}
 .brand span{width:22px;height:22px;border-radius:5px;background:var(--red);display:grid;place-items:center;box-shadow:0 0 18px rgba(227,36,43,.6)}
 .brand span::after{content:'';width:8px;height:8px;border-radius:50%;background:#fff}
-.dw{position:relative;width:min(64vw,290px);aspect-ratio:1;margin:26px auto 6px}
-.dw::before{content:'';position:absolute;inset:-12px;border-radius:50%;border:1px solid rgba(220,182,92,.35);animation:halo 3.2s ease-in-out infinite}
-@keyframes halo{50%{transform:scale(1.04);opacity:.4}}
-.disc{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#0a0a0c 0 3%,#d41c23 3.5% 21%,#8a0e13 21.5% 22.5%,#111114 23%),repeating-radial-gradient(circle,#101013 0 2px,#1c1c21 2.6px 4px);box-shadow:0 0 0 1px rgba(255,255,255,.07),0 34px 90px -24px rgba(227,36,43,.65),inset 0 0 50px rgba(0,0,0,.85);animation:spin 8s linear infinite}
-.dw::after{content:'';position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 210deg,transparent 0 8%,rgba(255,255,255,.16) 13%,transparent 19% 58%,rgba(255,255,255,.09) 63%,transparent 69%);pointer-events:none}
-.dw b{position:absolute;inset:0;display:grid;place-items:center;font:clamp(38px,9vw,52px)/1 var(--disp);color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.5)}
-.eqb{display:flex;align-items:flex-end;justify-content:center;gap:5px;height:30px;margin:14px 0 2px}
-.eqb i{width:5px;height:100%;border-radius:3px;background:linear-gradient(var(--gold),var(--red));transform-origin:bottom;animation:eq 1.1s ease-in-out infinite}
-@keyframes eq{0%,100%{transform:scaleY(.22)}50%{transform:scaleY(1)}}
-#home h1{font:clamp(44px,12vw,70px)/.98 var(--disp);text-transform:uppercase;margin:12px 0 12px;text-shadow:0 0 40px rgba(227,36,43,.35)}
-.lead{color:#d2cdd6;max-width:34ch;margin:0 auto 22px}
+#home h1{font:clamp(46px,13.5vw,66px)/.95 var(--disp);text-transform:uppercase;margin:0 0 12px}
+.host{display:flex;align-items:flex-end;gap:10px;width:100%;margin-top:14px;text-align:left}
+.host img{width:84px;height:84px;flex:none;border-radius:14px;border:2px solid var(--gold);background:#000;object-fit:cover;box-shadow:4px 4px 0 var(--red)}
+.hostHome img{width:112px;height:112px}
+.bub{position:relative;flex:1;margin:0 0 12px;padding:10px 14px 11px;border-radius:16px;background:var(--cream);color:#1a1416;font:600 15px/1.35 Inter,sans-serif;border:2px solid #000;box-shadow:3px 3px 0 #000}
+.bub::before{content:'';position:absolute;left:-9px;bottom:14px;width:14px;height:14px;background:var(--cream);border-left:2px solid #000;border-bottom:2px solid #000;transform:rotate(45deg)}
+.who{display:block;margin-bottom:3px;font:16px/1 var(--comic);letter-spacing:.06em;color:var(--red)}
+.marq{width:100%;margin:18px 0 16px;padding:14px 16px 16px;border:2px solid var(--gold);border-radius:18px;background:rgba(23,20,26,.84);box-shadow:5px 5px 0 var(--red)}
+.marq small{display:block;margin:12px 0 6px;font-size:11px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+.marq h1{margin:0 0 12px!important}
+.bulbs{display:flex;justify-content:space-between}
+.bulbs i{width:8px;height:8px;border-radius:50%;background:#f7d77c;box-shadow:0 0 8px #f2c14e;animation:tw 1.6s ease-in-out infinite}
+.bulbs i:nth-child(even){animation-delay:-.8s}
+@keyframes tw{50%{opacity:.3;box-shadow:none}}
+.ticket{position:relative;display:flex;width:100%;margin:4px 0 20px;text-align:left;background:var(--cream);color:#1a1416;border-radius:14px}
+.ticket>div:first-child{flex:1;padding:14px 16px;display:grid;gap:4px}
+.ticket small{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--red)}
+.ticket b{font:24px/1.1 var(--disp);font-weight:400}
+.ticket span{font-size:13px;color:#5c5048}
+.ticket .stub{width:84px;flex:none;display:grid;place-items:center;align-content:center;gap:2px;border-left:2px dashed #b9a98f}
+.ticket .stub small{color:#5c5048;letter-spacing:.16em}
+.ticket .stub b{font-size:26px;color:var(--red)}
+.ticket::before,.ticket::after{content:'';position:absolute;right:73px;width:22px;height:22px;border-radius:50%;background:#0d0c0e}
+.ticket::before{top:-11px}.ticket::after{bottom:-11px}
+.lead{color:#ddd5c8;max-width:34ch;margin:0 auto 16px}
 .lbl{font-size:13px;color:var(--mute);margin-bottom:8px}
 .seg{display:inline-grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:4px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line);margin-bottom:20px}
 .seg button{min-height:44px;padding:0 18px;border-radius:999px;font-weight:600;color:var(--mute);transition:background .25s,color .25s}
@@ -99,13 +112,12 @@ body.f-ko::before{background:radial-gradient(70% 55% at 50% 60%,rgba(255,74,79,.
 </style>
 <main id="home" class="scr">
   <div class="brand"><span></span>Quiz sonoro · Universo Marvel</div>
-  <div class="dw" aria-hidden="true"><div class="disc"></div><b>?</b></div>
-  <div class="eqb" aria-hidden="true"></div>
-  <h1>¿De qué película es?</h1>
-  <p class="lead">Escucha un fragmento de una canción, elige la película de Marvel donde suena y desbloquea la escena.</p>
-  <p class="lbl">10 canciones por adivinar</p>
+  <div class="host hostHome"><img src="img/acomodador.jpg" alt="El Acomodador, el presentador del quiz" width="200" height="200"><p class="bub"><span class="who">El Acomodador</span>¡Bienvenidos a la sesión de esta noche! Yo os acompaño a vuestras butacas.</p></div>
+  <div class="marq"><div class="bulbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><small>Ahora en cartel</small><h1>¿De qué película es?</h1><div class="bulbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  <p class="lead">Suena un fragmento de una canción. Adivina en qué película de Marvel aparece y desbloquea la escena.</p>
+  <div class="ticket"><div><small>Entrada · Admite 2</small><b>10 canciones, 10 escenas</b><span>Sala Marvel · Fila 10</span></div><div class="stub"><small>Nº</small><b>0010</b></div></div>
   <div class="cta">
-    <button id="go" class="btn red wide"><svg class="svg" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor" stroke="none"/></svg>Comenzar quiz</button>
+    <button id="go" class="btn red wide"><svg class="svg" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor" stroke="none"/></svg>Comenzar la sesión</button>
     <button class="btn ghost wide share"><svg class="svg" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM18 14h2M14 18v2"/></svg>Compartir con enlace o QR</button>
   </div>
   <p class="warn" id="warn" hidden>Estás viendo el quiz como archivo o dentro de una vista previa, y aquí no se pueden cargar las canciones ni las escenas. Ábrelo desde su enlace web (https://…) para jugar.</p>
@@ -115,19 +127,22 @@ body.f-ko::before{background:radial-gradient(70% 55% at 50% 60%,rgba(255,74,79,.
 
 <style>
 .hud{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.qn{font:22px/1 var(--disp);letter-spacing:.02em}
+.qn{font:26px/1 var(--disp);letter-spacing:.03em;text-transform:uppercase}
 .qn span{color:var(--mute)}
 .exit{min-height:40px;padding:0 14px;border-radius:999px;font-size:14px;color:var(--mute);border:1px solid var(--line)}
-.prog{height:6px;border-radius:6px;background:rgba(255,255,255,.08);margin:14px 0 12px;overflow:hidden}
-.prog i{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,var(--red),#ff6a3d,var(--gold));box-shadow:0 0 14px rgba(227,36,43,.8);transition:width .7s cubic-bezier(.2,.7,.2,1)}
+.prog{position:relative;display:flex;gap:4px;margin:14px 0 12px;padding:9px 6px;border-radius:6px;background:#17141a}
+.prog::before,.prog::after{content:'';position:absolute;left:8px;right:8px;height:4px;background:repeating-linear-gradient(90deg,#0b0a0c 0 8px,transparent 8px 14px)}
+.prog::before{top:2px}.prog::after{bottom:2px}
+.prog i{flex:1;height:14px;border-radius:2px;background:#2e272c;transition:background .5s}
+.prog i.on{background:var(--gold)}.prog i.cur{background:var(--red)}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.pill{padding:9px 12px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:13px;color:var(--mute)}
+.pill{padding:9px 12px;border-radius:12px;background:rgba(23,20,26,.88);border:1px solid rgba(233,196,106,.22);display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:13px;color:var(--mute)}
 .pill b{font:20px/1 var(--disp);color:var(--ink);font-variant-numeric:tabular-nums}
 .pill.ok b{color:var(--ok)}.pill.ko b{color:var(--bad)}.pill.st b{color:var(--gold)}
 .pill.bump{animation:bump .5s}
 @keyframes bump{40%{transform:scale(1.08)}}
 .qc.in{animation:up .55s cubic-bezier(.2,.7,.2,1)}
-.player{position:relative;margin-top:16px;padding:16px;border-radius:var(--r);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.015));border:1px solid var(--line);overflow:hidden}
+.player{position:relative;margin-top:8px;padding:16px;border-radius:18px;background:rgba(23,20,26,.92);border:2px solid rgba(233,196,106,.6);box-shadow:5px 5px 0 var(--red);overflow:hidden}
 .player::before{content:'';position:absolute;inset:-40% -10% auto;height:70%;background:radial-gradient(closest-side,rgba(227,36,43,.25),transparent);opacity:0;transition:opacity .6s;pointer-events:none}
 .player[data-st=playing]::before{opacity:1}
 .ph{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute)}
@@ -135,7 +150,7 @@ body.f-ko::before{background:radial-gradient(70% 55% at 50% 60%,rgba(255,74,79,.
 .lock{display:inline-flex;align-items:center;gap:6px}
 #wave{display:block;width:100%;height:100px;margin:10px 0 8px}
 .ctrl{display:flex;align-items:center;gap:14px}
-.pp{position:relative;width:66px;height:66px;flex:none;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(180deg,#f43a40,#c3141b);box-shadow:0 12px 28px -8px rgba(227,36,43,.8);transition:transform .15s}
+.pp{position:relative;width:66px;height:66px;flex:none;border-radius:50%;display:grid;place-items:center;color:var(--cream);background:var(--red);box-shadow:0 0 0 5px rgba(200,16,46,.2),3px 3px 0 var(--gold);transition:transform .15s}
 .pp:active{transform:scale(.92)}
 .pp svg{width:26px;height:26px}
 .pp::after{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid var(--red2);opacity:0}
@@ -147,31 +162,35 @@ body.f-ko::before{background:radial-gradient(70% 55% at 50% 60%,rgba(255,74,79,.
 .bar{height:5px;border-radius:5px;background:rgba(255,255,255,.12);overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--gold))}
 .tm{display:flex;justify-content:space-between;margin-top:7px;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
-.again{width:46px;height:46px;flex:none;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:rgba(255,255,255,.04)}
+.again{width:46px;height:46px;flex:none;border-radius:50%;display:grid;place-items:center;border:1.5px solid rgba(246,239,227,.25);background:rgba(11,10,12,.6)}
 .pmsg{min-height:20px;margin-top:10px;font-size:13px;color:var(--mute)}
 .pmsg button{color:var(--gold);text-decoration:underline;font-weight:600;padding:0}
-#game h2{font:clamp(26px,7vw,34px)/1.05 var(--disp);text-transform:uppercase;margin:22px 0 4px}
+#game h2{font:clamp(26px,7vw,32px)/1.05 var(--disp);text-transform:uppercase;margin:24px 0 2px;text-shadow:2px 2px 0 var(--red)}
 .hint{color:var(--mute);font-size:14px;margin:0}
 .opts{display:grid;gap:10px;margin-top:14px}
 @media(min-width:560px){.opts{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.opt{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;min-height:68px;padding:14px 44px 14px 16px;text-align:left;border-radius:16px;background:var(--p2);border:1px solid var(--line);transition:transform .15s,background .3s,border-color .3s,opacity .3s,box-shadow .3s;animation:up .45s var(--d) both}
-.opt b{font-weight:600;font-size:16px;line-height:1.25}
-.opt small{font-size:13px;color:var(--mute)}
-.opt:not(:disabled):hover{border-color:rgba(255,255,255,.25);background:#1b1b22}
+.opt{position:relative;display:flex;align-items:stretch;min-height:60px;padding:0;text-align:left;border-radius:12px;background:var(--cream);color:#1a1416;overflow:hidden;transition:transform .15s,background .3s,opacity .3s,box-shadow .3s;animation:up .45s var(--d) both}
+.opt .stub{width:48px;flex:none;display:grid;place-items:center;background:var(--gold);font:22px/1 var(--disp);color:#1a1416;border-right:2px dashed #a8873a;transition:background .3s}
+.opt .ot{flex:1;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 40px 10px 14px}
+.opt b{font-weight:700;font-size:15px;line-height:1.25}
+.opt small{font-size:12px;color:#6b5d52;flex:none}
+.opt:not(:disabled):hover{background:#fff8ea}
 .opt:not(:disabled):active{transform:scale(.98)}
-.opt::after{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-weight:700;font-size:18px}
-.opt.ok{background:rgba(46,212,122,.13);border-color:var(--ok);box-shadow:0 0 0 1px var(--ok),0 0 34px -8px rgba(46,212,122,.7)}
-.opt.ok::after{content:'✓';color:var(--ok)}
-.opt.bad{background:rgba(255,74,79,.13);border-color:var(--bad);animation:shake .45s}
-.opt.bad::after{content:'✕';color:var(--bad)}
+.opt::after{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-weight:800;font-size:18px}
+.opt.ok{background:#e1f7e9;box-shadow:0 0 0 3px var(--ok),0 0 30px -6px rgba(46,212,122,.8)}
+.opt.ok .stub{background:var(--ok)}
+.opt.ok::after{content:'✓';color:#137a3e}
+.opt.bad{background:#fde3e3;box-shadow:0 0 0 3px var(--bad);animation:shake .45s}
+.opt.bad .stub{background:var(--bad);color:#fff}
+.opt.bad::after{content:'✕';color:#b3141b}
 .opt.dim{opacity:.35}
 @keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
-.fb{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:16px;padding:14px;border-radius:16px;text-align:center;opacity:0;transform:scale(.9);transition:opacity .35s,transform .45s cubic-bezier(.2,1.4,.4,1)}
-.fb.show{opacity:1;transform:none}
-.fb strong{font:26px/1 var(--disp);text-transform:uppercase;letter-spacing:.02em}
-.fb span{font-size:14px;color:#e8e3ea}
-.fb.good{background:rgba(46,212,122,.12);border:1px solid rgba(46,212,122,.5)}.fb.good strong{color:var(--ok)}
-.fb.wrong{background:rgba(255,74,79,.12);border:1px solid rgba(255,74,79,.5)}.fb.wrong strong{color:var(--bad)}
+.fb{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:18px;padding:12px 14px;border-radius:6px;text-align:center;opacity:0;transform:rotate(-1.5deg) scale(.85);transition:opacity .35s,transform .45s cubic-bezier(.2,1.4,.4,1)}
+.fb.show{opacity:1;transform:rotate(-1.5deg)}
+.fb strong{font:34px/1 var(--comic);text-transform:uppercase;letter-spacing:.05em}
+.fb span{font-size:14px;font-weight:600}
+.fb.good{background:#3ddc84;color:#0b2a17;border:3px solid #000;box-shadow:5px 5px 0 #000}.fb.good strong{color:#0b2a17}
+.fb.wrong{background:#e3242b;color:#fff;border:3px solid #000;box-shadow:5px 5px 0 #000}.fb.wrong strong{color:#fff}
 .fb:empty{display:none}
 </style>
 <main id="game" class="scr">
@@ -179,13 +198,14 @@ body.f-ko::before{background:radial-gradient(70% 55% at 50% 60%,rgba(255,74,79,.
     <div class="qn" id="qn" aria-live="polite">Pregunta 1 <span>/ 10</span></div>
     <button class="exit" id="exit">Salir</button>
   </div>
-  <div class="prog" role="progressbar" aria-label="Progreso" aria-valuemin="0" aria-valuemax="100" id="progA"><i id="prog"></i></div>
+  <div class="prog" role="progressbar" aria-label="Progreso" aria-valuemin="0" aria-valuemax="100" id="progA"></div>
   <div class="stats">
     <div class="pill ok" id="pOk">Aciertos <b id="sOk">0</b></div>
     <div class="pill ko" id="pKo">Errores <b id="sKo">0</b></div>
     <div class="pill st" id="pSt">Racha <b id="sSt">0</b></div>
   </div>
   <div class="qc" id="qc">
+    <div class="host"><img src="img/acomodador.jpg" alt="" width="200" height="200"><p class="bub"><span class="who">El Acomodador</span><span id="say"></span></p></div>
     <div class="player" id="player" data-st="ready">
       <div class="ph"><span class="lock"><svg class="svg" viewBox="0 0 24 24" style="width:15px;height:15px"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><b>Canción misteriosa</b></span><span id="pvsrc">Vista previa · Spotify</span></div>
       <canvas id="wave" aria-hidden="true"></canvas>
@@ -200,13 +220,13 @@ body.f-ko::before{background:radial-gradient(70% 55% at 50% 60%,rgba(255,74,79,.
       <div class="pmsg" id="pmsg" aria-live="polite"></div>
     </div>
     <h2>¿En qué película suena?</h2>
-    <p class="hint">Elige una de las cuatro opciones.</p>
+    <p class="hint">Elige tu entrada.</p>
     <div class="opts" id="opts"></div>
   </div>
   <div class="fb" id="fb" aria-live="assertive"></div>
 
 <style>
-.rev{position:relative;margin-top:16px;border-radius:var(--r);overflow:hidden;background:radial-gradient(120% 80% at 50% 0,rgba(227,36,43,.18),transparent 60%),linear-gradient(180deg,#141017,#0b0a0d);border:1px solid rgba(220,182,92,.3);scroll-margin-top:calc(12px + var(--st))}
+.rev{position:relative;margin-top:20px;border-radius:18px;overflow:hidden;background:radial-gradient(120% 80% at 50% 0,rgba(200,16,46,.2),transparent 60%),linear-gradient(180deg,#17141a,#0d0c0e);border:2px solid var(--gold);box-shadow:5px 5px 0 var(--red);scroll-margin-top:calc(12px + var(--st))}
 .gate{position:absolute;inset:0;z-index:3;display:flex;pointer-events:none}
 .gate i{flex:1;background:#040405;transition:transform 1.05s cubic-bezier(.75,0,.2,1) .2s}
 .gate i:first-child{box-shadow:1px 0 0 var(--red2),6px 0 24px rgba(255,65,70,.55)}
@@ -218,7 +238,7 @@ body.f-ko::before{background:radial-gradient(70% 55% at 50% 60%,rgba(255,74,79,.
 .rev.open .rvi>*{opacity:1;transform:none}
 .rev.open .rvi>:nth-child(1){transition-delay:.75s}.rev.open .rvi>:nth-child(2){transition-delay:.9s}.rev.open .rvi>:nth-child(3){transition-delay:1.05s}.rev.open .rvi>:nth-child(4){transition-delay:1.2s}.rev.open .rvi>:nth-child(5){transition-delay:1.3s}.rev.open .rvi>:nth-child(6){transition-delay:1.4s}.rev.open .rvi>:nth-child(7){transition-delay:1.5s}.rev.open .rvi>:nth-child(8){transition-delay:1.6s}
 .kick{display:flex;align-items:center;gap:8px;margin:0;color:var(--gold);font-size:13px;font-weight:600}
-.rev h3{font:clamp(32px,9vw,46px)/1 var(--disp);text-transform:uppercase;margin:10px 0 2px;background:linear-gradient(180deg,#fff 30%,#e8d29a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rev h3{font:clamp(32px,9vw,46px)/1 var(--disp);text-transform:uppercase;margin:10px 0 2px;color:var(--cream);text-shadow:3px 3px 0 var(--red)}
 .yr{margin:0;color:var(--mute);font-size:14px}
 .song{display:flex;align-items:center;gap:12px;margin:16px 0 0;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
 .song b{display:block;font-weight:600}.song span{color:var(--mute);font-size:14px}
@@ -264,10 +284,10 @@ body.f-ko::before{background:radial-gradient(70% 55% at 50% 60%,rgba(255,74,79,.
 .ring b{position:absolute;inset:0;display:grid;place-items:center;align-content:center;font:clamp(48px,13vw,64px)/1 var(--disp)}
 .ring b small{font:500 13px/1.2 Inter,sans-serif;color:var(--mute);margin-top:4px}
 #end h2{font:clamp(30px,8.5vw,44px)/1.02 var(--disp);text-transform:uppercase;margin:16px 0 6px}
-#enMsg{color:#d2cdd6;margin:0 auto;max-width:34ch}
+#enMsg{display:block}
 .badge{display:inline-block;margin-top:14px;padding:7px 14px;border-radius:999px;background:rgba(220,182,92,.14);border:1px solid rgba(220,182,92,.45);color:var(--gold);font-weight:700;font-size:14px;animation:bump .8s 1.2s both}
 .g4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;margin:22px 0}
-.g4 div{padding:14px;border-radius:16px;background:var(--p2);border:1px solid var(--line);text-align:left}
+.g4 div{padding:14px;border-radius:14px;background:rgba(23,20,26,.9);border:1px solid rgba(233,196,106,.25);text-align:left}
 .g4 b{display:block;font:30px/1 var(--disp)}
 .g4 span{font-size:13px;color:var(--mute)}
 </style>
@@ -275,7 +295,7 @@ body.f-ko::before{background:radial-gradient(70% 55% at 50% 60%,rgba(255,74,79,.
   <div class="brand"><span></span>Resultado final</div>
   <div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#e3242b"/><stop offset="1" stop-color="#dcb65c"/></linearGradient></defs><circle class="bg" cx="60" cy="60" r="54"/><circle class="fg" id="ringFg" cx="60" cy="60" r="54"/></svg><b><span id="enPct">0%</span><small>de aciertos</small></b></div>
   <h2 id="enT"></h2>
-  <p id="enMsg"></p>
+  <div class="host"><img src="img/acomodador.jpg" alt="" width="200" height="200"><p class="bub"><span class="who">El Acomodador</span><span id="enMsg"></span></p></div>
   <span class="badge" id="newRec" hidden>¡Nuevo récord personal!</span>
   <div class="g4">
     <div><b id="eOk" style="color:var(--ok)">0</b><span>Aciertos</span></div>
@@ -383,7 +403,7 @@ document.addEventListener('click',e=>{if(e.target.id==='retry'){AU.el.load();pla
 /* ---------- ondas ---------- */
 const cv=$('#wave'),cx=cv.getContext('2d'),NB=44,lv=new Float32Array(NB).fill(.06);let raf=0;
 function sizeWave(){const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);if(!r.width)return;cv.width=r.width*d|0;cv.height=r.height*d|0;paint()}
-function paint(){const w=cv.width,h=cv.height;if(!w)return;const gap=w/NB,bw=Math.max(2,gap*.55),g=cx.createLinearGradient(0,0,w,0);g.addColorStop(0,'#e3242b');g.addColorStop(.6,'#ff6a3d');g.addColorStop(1,'#dcb65c');cx.clearRect(0,0,w,h);cx.fillStyle=g;
+function paint(){const w=cv.width,h=cv.height;if(!w)return;const gap=w/NB,bw=Math.max(2,gap*.55),g=cx.createLinearGradient(0,0,w,0);g.addColorStop(0,'#c8102e');g.addColorStop(.55,'#ff5a3d');g.addColorStop(1,'#e9c46a');cx.clearRect(0,0,w,h);cx.fillStyle=g;
   for(let i=0;i<NB;i++){const v=Math.max(.05,Math.min(1,lv[i])),bh=v*h*.94,x=i*gap+(gap-bw)/2,y=(h-bh)/2;cx.beginPath();if(cx.roundRect)cx.roundRect(x,y,bw,bh,bw/2);else cx.rect(x,y,bw,bh);cx.fill()}}
 function frame(t){raf=0;const el=AU.el,on=!!el&&!el.paused;let real=false;
   if(on&&AU.routed&&el===aC&&AU.an&&AU.ctx){if(AU.ctx.state==='running'){AU.an.getByteFrequencyData(AU.data);real=AU.data.some(v=>v>0)}
@@ -425,10 +445,12 @@ function options(q){const ex=new Set([q.m,...q.also]),pool=Object.keys(M).filter
   const pick=shuf(pool.filter(k=>M[k][2]===g)).slice(0,2),rest=shuf(pool.filter(k=>!pick.includes(k)));
   while(pick.length<3)pick.push(rest.shift());return shuf([q.m,...pick])}
 function stats(bump){const v={sOk:S.ok,sKo:S.ko,sSt:S.st};for(const id in v){const el=$('#'+id),n=String(v[id]);if(el.textContent!==n){el.textContent=n;if(bump){const p=el.parentNode;p.classList.remove('bump');void p.offsetWidth;p.classList.add('bump')}}}}
-function prog(){const n=S.deck.length,d=S.i+(S.ans?1:0),p=n?d/n*100:0;$('#prog').style.width=p+'%';$('#progA').setAttribute('aria-valuenow',Math.round(p))}
+function prog(){const n=S.deck.length,d=S.i+(S.ans?1:0),p=n?d/n*100:0;$('#progA').innerHTML=Array.from({length:n},(_,i)=>'<i class="'+(i<d?'on':i===S.i?'cur':'')+'"></i>').join('');$('#progA').setAttribute('aria-valuenow',Math.round(p))}
+const SAY=['Primera canción de la noche. ¿De qué película es?','Esta sonaba a todo volumen en la sala. ¿La reconoces?','Nada de apagar el móvil: súbele el volumen.','Te doy una pista: no es de una película de animación.','Mitad de la sesión. ¡Que no decaiga!','Esta la tarareaba todo el cine al salir.','Ojo, que esta es de las difíciles.','Las palomitas se enfrían, pero esta canción no.','Penúltima. Concéntrate como en el tráiler final.','Última canción de la noche. ¡A por el récord!'],YES=['¡Bravo! Eso es tener oído.','¡Exacto! Te sabes la banda sonora.','¡Premio! Esa butaca es tuya.'],NO=['¡Uy! Casi… pero no era esa.','No pasa nada: mira la escena y a la próxima.','Hasta los mejores se equivocan de sala.'];
+const say=t=>{$('#say').textContent=t};
 function showQ(){const q=cur();S.ans=false;
-  $('#qn').innerHTML=`Pregunta ${S.i+1} <span>/ ${S.deck.length}</span>`;stats(false);prog();
-  $('#opts').innerHTML=options(q).map((k,j)=>`<button class="opt" data-k="${k}" style="--d:${120+j*70}ms"><b>${esc(M[k][0])}</b><small>${M[k][1]}</small></button>`).join('');
+  $('#qn').innerHTML=`Pregunta ${S.i+1} <span>/ ${S.deck.length}</span>`;stats(false);prog();say(S.i===S.deck.length-1?SAY[9]:SAY[Math.min(S.i,8)]);
+  $('#opts').innerHTML=options(q).map((k,j)=>`<button class="opt" data-k="${k}" style="--d:${120+j*70}ms"><span class="stub" aria-hidden="true">${'ABCD'[j]}</span><span class="ot"><b>${esc(M[k][0])}</b><small>${M[k][1]}</small></span></button>`).join('');
   const fb=$('#fb');fb.className='fb';fb.innerHTML='';
   const rv=$('#rev');rv.classList.remove('open');rv.hidden=true;killVideo();
   const qc=$('#qc');qc.classList.remove('in');void qc.offsetWidth;qc.classList.add('in');
@@ -437,6 +459,7 @@ function start(){S.deck=shuf(Q.slice()).slice(0,total(S.mode));S.i=0;S.ok=S.ko=S
 function answer(k){if(S.ans)return;S.ans=true;const q=cur(),ok=k===q.m;
   for(const b of $$('.opt')){b.disabled=true;b.classList.add(b.dataset.k===q.m?'ok':b.dataset.k===k?'bad':'dim')}
   if(ok){S.ok++;S.st++;S.best=Math.max(S.best,S.st)}else{S.ko++;S.st=0}
+  say((ok?YES:NO)[S.i%3]);
   stats(true);prog();
   const fb=$('#fb');fb.className='fb '+(ok?'good':'wrong');
   fb.innerHTML=ok?`<strong>¡Correcto!</strong>${S.st>1?`<span>Racha de ${S.st} seguidas</span>`:''}`:`<strong>Incorrecto</strong><span>Era ${esc(M[q.m][0])}</span>`;
@@ -485,7 +508,7 @@ function openShare(){const m=$('#share'),url=pageUrl(),web=/^https?:$/.test(loca
   box.textContent='Generando código QR…';loadQR().then(()=>{const q=qrcode(0,'M');q.addData(url);q.make();box.innerHTML=q.createSvgTag({cellSize:6,margin:2,scalable:true})}).catch(()=>{box.textContent='No se ha podido generar el QR. Usa el enlace.'});$('#shClose').focus()}
 
 /* ---------- eventos ---------- */
-$('.eqb').innerHTML=Array.from({length:14},(_,i)=>`<i style="animation-delay:${-(i*137%1100)}ms"></i>`).join('');
+
 for(const b of $$('.seg button'))b.addEventListener('click',()=>{S.mode=+b.dataset.m;for(const x of $$('.seg button'))x.setAttribute('aria-pressed',x===b);showRec()});
 $('#go').addEventListener('click',start);
 $('#again2').addEventListener('click',start);
