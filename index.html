@@ -103,12 +103,7 @@ body.f-ko::before{background:radial-gradient(70% 55% at 50% 60%,rgba(255,74,79,.
   <div class="eqb" aria-hidden="true"></div>
   <h1>¿De qué película es?</h1>
   <p class="lead">Escucha un fragmento de una canción, elige la película de Marvel donde suena y desbloquea la escena.</p>
-  <div class="lbl" id="segL">Número de preguntas</div>
-  <div class="seg" role="group" aria-labelledby="segL">
-    <button id="m10" data-m="10" aria-pressed="true">10</button>
-    <button id="m20" data-m="20" aria-pressed="false">20</button>
-    <button id="m0" data-m="0" aria-pressed="false">Todas</button>
-  </div>
+  <p class="lbl">10 canciones por adivinar</p>
   <div class="cta">
     <button id="go" class="btn red wide"><svg class="svg" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor" stroke="none"/></svg>Comenzar quiz</button>
     <button class="btn ghost wide share"><svg class="svg" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM18 14h2M14 18v2"/></svg>Compartir con enlace o QR</button>
@@ -290,7 +285,7 @@ body.f-ko::before{background:radial-gradient(70% 55% at 50% 60%,rgba(255,74,79,.
   </div>
   <div class="cta">
     <button class="btn red wide" id="again2">Volver a jugar</button>
-    <button class="btn ghost wide" id="toHome">Cambiar número de preguntas</button>
+    <button class="btn ghost wide" id="toHome">Volver al inicio</button>
     <button class="btn ghost wide share">Compartir el quiz</button>
   </div>
 </main>
@@ -331,37 +326,15 @@ const NC='No hemos encontrado un clip de esta escena.',CR='Suena en los crédito
 // canción, artista, película, escena, vídeo de YouTube, vista previa de Spotify, pista de Spotify, nota, otras películas donde también suena
 const Q=[
 ['Hooked on a Feeling','Blue Swede','gotg1','Peter Quill llega a la prisión del Kyln.','8XDucFCOu2k','349b959f3339c75b269ab47a0f576c5f39ba46cd','6Ac4NVYYl2U73QiTt11ZKd'],
-['Ashes','Céline Dion','dp2','Los créditos iniciales, al estilo de una película de James Bond.','xd16AzB6rrk','e6102bb59da061ab1db02ca9a9f90c0bfaf909ec','6UB74VSZBg98GJnsoRh160'],
-['Immigrant Song','Led Zeppelin','thor3','Thor desata todo su poder en plena batalla.','zJ9dFeZ5344','f50f3416ea0807503e172ba87a92d8047d4f95da','78lgmZwycJ3nzsdgmPPGNx'],
-['Time in a Bottle','Jim Croce','dofp','Quicksilver detiene el tiempo en la cocina del Pentágono.','Cyo1GZF0A28','b3cc786bdfeff7f780aa7d80ff8c22476aa37af2','20A2Xe76p9wxUFLbbzZjTM'],
-['Back in Black','AC/DC','im1','Tony Stark viaja en el convoy militar en Afganistán, justo antes del ataque.','pxcmAIl0dFs','41d043fd2287a7e5ba775d131ccc2b44d83c63ce','08mG3Y1vljYA6bvDt4Wqkj','También suena en Spider-Man: Lejos de casa.',['ffh']],
-['oh yeah?','Steve Lacy','bnd','El cierre de la película, con Nueva York de fondo.','51K-0vaUNU0','72b6457625435b7f64c345e86930e5f0071c559c','22NHkFYbgxB2Zirj29Gbp8'],
-['Mr. Blue Sky','Electric Light Orchestra','gotg2','Baby Groot baila en los créditos iniciales.','DJ0Dp-I6mKg','686df25e650b454433fda8beedbdfd0140967c65','2RlgNHKcydI9sayD2Df2xp'],
-['Hero','Chad Kroeger (feat. Josey Scott)','sm1',CR,null,'e26284b2a387742bc250f455ea4ed7bfb8502f57','779ooI3rBd0CLqCiiJmtVo'],
-['Like a Prayer','Madonna','dp3','Deadpool y Lobezno contra la máquina de la TVA.','EOkfVObi8w0','7a64405e927aaae772c70c3524dc6cb49310e71f','2v7ywbUzCgcVohHaKUcacV','En la película suena una versión coral.'],
-['Interstellar Overdrive','Pink Floyd','ds','Stephen Strange conduce su deportivo antes del accidente.','B_gnJk75Os0','257b010141377141254aa3a7b051e9c19b086634','3xyTufSSGLP3oZnomceAVW'],
-['Careless Whisper','George Michael','dp1','El final de Wade y Vanessa.','tUvpTAGJc0I','d9fb0097bda0af017d92fa167b9349f5eed0e609','5WDLRQ3VCdVrKw0njWe5E5'],
-['Shoot to Thrill','AC/DC','im2','Iron Man aterriza en la Stark Expo.','O3Lhgirueb8','c39d0343790bfca0d23caf3678e17b657afbdfbc','0C80GCp0mMuBzLf3EAXqxv'],
-["Brandy (You're a Fine Girl)",'Looking Glass','gotg2','Ego le habla a Peter de su canción favorita de la Tierra.','BOKT6bhnPW0','a82033e9b3bef98a31801f484d4fbc6969453ffc','2BY7ALEWdloFHgQZG6VMLA'],
-['Wolf Like Me','TV on the Radio','bnd','El montaje inicial de Peter patrullando Nueva York.','NNsU1buMeio','5095de3b5d73548297f6bc1e67e7db74cb58126c','6Zgd7SomLTZkL1WPh4CUnV'],
-['Smells Like Teen Spirit','Malia J','bw','Los créditos iniciales.','RhBHs1gcuts','8cc21e3f768a4e57204d77c654e1192b71222d38','1gnSosKDAUGYPTkTLiG5DW','Versión de la canción de Nirvana.'],
-['Dear Mr. Fantasy','Traffic','eg',NC,null,'596dd8781faf57abe8fbaa31df7bc851b6fb1450','4gUo0noLOHvYnU7pMzCznU'],
-['Bye Bye Bye','*NSYNC','dp3','Deadpool baila mientras pelea contra la TVA.','e8a8WywnmJk','be65bd81597e7c9689726b170a9b459e0b8a18ae','4r8lRYnoOGdEi6YyI5OC1o'],
-["Raindrops Keep Fallin' on My Head",'B.J. Thomas','sm2','Peter disfruta de su vida sin ser Spider-Man.','OQiqWcHkOmA','931dc1b85c78d1c2f9fca2ae55da7903ca494248','0oMTxTIHAt3hstaoObsmFs'],
-['Creep (acústica)','Radiohead','gotg3','La escena inicial, con Rocket.','gS1uTAPhsB0','cf7bcc1b56a3eb087f4d22cb88d60f9317076315','6JpjIy1M7oxvPJ3uVdUKTe'],
-['The Avengers (tema principal)','Alan Silvestri','av1','La batalla de Nueva York.','cILXVO90DeI','2736f3a93e92ca779de24f9836ffb0090ad02ec0','7o9BBuyw5HYk871cOJBgem','Es la música original de la película.'],
-['Only Happy When It Rains','Garbage','cm',NC,null,'e7bfc7618a6c94fa512df77397bd53e7d3722914','23Llyuevgg4Dt5vNdZcEEf'],
-['Angel of the Morning','Juice Newton','dp1','Los créditos iniciales.','eJ0LOjB6j18','792dd03736c2b0b1c2b3247839d7583d94757ced','5WqlNnYOnK8Aww5wKv171P'],
-['Iron Man','Black Sabbath','im1',CR,null,'a102e2828616aa9df72e96c21a12cb7e20c3f940','0vJYFKg9z1IvZiQUyX19cD'],
-['Blitzkrieg Bop','Ramones','hc','La escena del «Hey ho, let’s go».','8Mf09oKr8WQ','d4f97fda2b39126869d27a340970ec4a8ef59367','22ea9e9wspXjaR7qfqfsdS'],
-['The Chain','Fleetwood Mac','gotg2','Una de las escenas de los Guardianes.','dudNeCEk7Ks','9cd01344e96f8dfaf0fb47fbb36d9da930daab2f','5e9TFTbltYBg2xThimr0rU'],
-['Confusion','New Order','blade','La fiesta de vampiros en la discoteca.','XHzcIBC50MU','bed731762505ac9dad5cd35e2d46e8458f6ec5c4','43EKq969zmTvk6QmjgmiRW','En la película suena una remezcla.'],
-['Take On Me','a-ha','dp2','La despedida de Deadpool.','csX_2rFGjsA','d1427dd0a300eeccfc53b99a2ebf3c664a67414a','2WfaOiMkCvy7F5fcp2zZ8L','En la película suena la versión acústica (MTV Unplugged).'],
-['Sweet Dreams (Are Made of This)','Eurythmics','apoc','Quicksilver rescata a todos en la mansión.','NefSYpuIRoY','d69101dbd66295473706112d3edf978b70fc4550','1TfqLAPs4K3s2rJMoCokcS'],
 ['Come and Get Your Love','Redbone','gotg1','Star-Lord baila al llegar a Morag.','EIQDBk5_nHE','2efc56cb1ce46034e8d3522ec49e9df2027f8007','5519RhpzObr9Mn3iqoeodJ','También suena en Vengadores: Endgame.',['eg']],
-['I Will Always Love You','Whitney Houston','ffh','El homenaje del instituto a los héroes caídos.','wKvHnNeISsQ','5896e539e24ae2394d2bec6ea2cf42e4608b68f5','4eHbdreAnSOrDDsFfc4Fpm'],
-['Highway to Hell','AC/DC','im2',NC,null,'1677f9ed9090db5a4962a95d2dccdf8fdb79a1ab','2zYzyRzz6pRmhPzyfMEC8s'],
-['Good Riddance (Time of Your Life)','Green Day','dp3',NC,null,'25e3289a356f376e09cc0089de4fcff05f1ec838','6ORqU0bHbVCRjXm9AjyHyZ']
+['Mr. Blue Sky','Electric Light Orchestra','gotg2','Baby Groot baila en los créditos iniciales.','DJ0Dp-I6mKg','686df25e650b454433fda8beedbdfd0140967c65','2RlgNHKcydI9sayD2Df2xp'],
+['Bye Bye Bye','*NSYNC','dp3','Deadpool baila mientras pelea contra la TVA.','e8a8WywnmJk','be65bd81597e7c9689726b170a9b459e0b8a18ae','4r8lRYnoOGdEi6YyI5OC1o'],
+['Back in Black','AC/DC','im1','Tony Stark viaja en el convoy militar en Afganistán, justo antes del ataque.','pxcmAIl0dFs','41d043fd2287a7e5ba775d131ccc2b44d83c63ce','08mG3Y1vljYA6bvDt4Wqkj','También suena en Spider-Man: Lejos de casa.',['ffh']],
+['Shoot to Thrill','AC/DC','im2','Iron Man aterriza en la Stark Expo.','O3Lhgirueb8','c39d0343790bfca0d23caf3678e17b657afbdfbc','0C80GCp0mMuBzLf3EAXqxv'],
+['Blitzkrieg Bop','Ramones','hc','La escena del «Hey ho, let’s go».','8Mf09oKr8WQ','d4f97fda2b39126869d27a340970ec4a8ef59367','22ea9e9wspXjaR7qfqfsdS'],
+['oh yeah?','Steve Lacy','bnd','El cierre de la película, con Nueva York de fondo.','51K-0vaUNU0','72b6457625435b7f64c345e86930e5f0071c559c','22NHkFYbgxB2Zirj29Gbp8'],
+['Immigrant Song','Led Zeppelin','thor3','Thor desata todo su poder en plena batalla.','zJ9dFeZ5344','f50f3416ea0807503e172ba87a92d8047d4f95da','78lgmZwycJ3nzsdgmPPGNx'],
+['Loser','Tame Impala','bnd','Peter ve a Ned, su antiguo mejor amigo, en una tienda del barrio y lo sigue hasta casa.','UDnzNi77MI4','0015e9347a45b62215447eba657b2fc3ce279d2d','7bxaFZ1O3cHkgLKMsdC3xR']
 ].map(([s,a,m,sc,yt,pv,sp,note,also])=>({s,a,m,sc,yt,pv,sp,note:note||'',also:also||[]}));
 
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -369,7 +342,7 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const fmt=s=>isFinite(s)?Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'):'0:30';
-const S={mode:10,deck:[],i:0,ok:0,ko:0,st:0,best:0,ans:false};
+const S={mode:0,deck:[],i:0,ok:0,ko:0,st:0,best:0,ans:false};
 
 /* ---------- récord en el dispositivo ---------- */
 const RK='quizSonoroMarvel.v1';
