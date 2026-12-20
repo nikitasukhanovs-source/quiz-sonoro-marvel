@@ -110,7 +110,7 @@ body.f-ko::before{background:radial-gradient(70% 55% at 50% 60%,rgba(255,74,79,.
   </div>
   <p class="warn" id="warn" hidden>Estás viendo el quiz como archivo o dentro de una vista previa, y aquí no se pueden cargar las canciones ni las escenas. Ábrelo desde su enlace web (https://…) para jugar.</p>
   <p class="rec" id="rec"></p>
-  <p class="fine">Audio: vistas previas oficiales de Spotify (30 s). Escenas: reproductor de YouTube. Marvel y sus películas pertenecen a sus propietarios; este quiz es un juego no oficial.</p>
+  <p class="fine">Audio: vistas previas oficiales de Spotify y Apple Music (30 s). Escenas: reproductor de YouTube. Marvel y sus películas pertenecen a sus propietarios; este quiz es un juego no oficial.</p>
 </main>
 
 <style>
@@ -187,7 +187,7 @@ body.f-ko::before{background:radial-gradient(70% 55% at 50% 60%,rgba(255,74,79,.
   </div>
   <div class="qc" id="qc">
     <div class="player" id="player" data-st="ready">
-      <div class="ph"><span class="lock"><svg class="svg" viewBox="0 0 24 24" style="width:15px;height:15px"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><b>Canción misteriosa</b></span><span>Vista previa · Spotify</span></div>
+      <div class="ph"><span class="lock"><svg class="svg" viewBox="0 0 24 24" style="width:15px;height:15px"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><b>Canción misteriosa</b></span><span id="pvsrc">Vista previa · Spotify</span></div>
       <canvas id="wave" aria-hidden="true"></canvas>
       <div class="ctrl">
         <button class="pp" id="pp" aria-label="Reproducir o pausar el fragmento">
@@ -327,10 +327,10 @@ const NC='No hemos encontrado un clip de esta escena.',CR='Suena en los crédito
 const Q=[
 ['Hooked on a Feeling','Blue Swede','gotg1','Peter Quill llega a la prisión del Kyln.','8XDucFCOu2k','349b959f3339c75b269ab47a0f576c5f39ba46cd','6Ac4NVYYl2U73QiTt11ZKd'],
 ['Come and Get Your Love','Redbone','gotg1','Star-Lord baila al llegar a Morag.','EIQDBk5_nHE','2efc56cb1ce46034e8d3522ec49e9df2027f8007','5519RhpzObr9Mn3iqoeodJ','También suena en Vengadores: Endgame.',['eg']],
-['Mr. Blue Sky','Electric Light Orchestra','gotg2','Baby Groot baila en los créditos iniciales.','DJ0Dp-I6mKg','686df25e650b454433fda8beedbdfd0140967c65','2RlgNHKcydI9sayD2Df2xp'],
+['Mr. Blue Sky','Electric Light Orchestra','gotg2','Baby Groot baila en los créditos iniciales.','DJ0Dp-I6mKg','https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/97/1e/46/971e4694-70f7-1ce7-1296-a679baca2c7d/mzaf_8404578978997779091.plus.aac.p.m4a','2RlgNHKcydI9sayD2Df2xp'],
 ['Bye Bye Bye','*NSYNC','dp3','Deadpool baila mientras pelea contra la TVA.','e8a8WywnmJk','be65bd81597e7c9689726b170a9b459e0b8a18ae','4r8lRYnoOGdEi6YyI5OC1o'],
 ['Back in Black','AC/DC','im1','Tony Stark viaja en el convoy militar en Afganistán, justo antes del ataque.','pxcmAIl0dFs','41d043fd2287a7e5ba775d131ccc2b44d83c63ce','08mG3Y1vljYA6bvDt4Wqkj','También suena en Spider-Man: Lejos de casa.',['ffh']],
-['Shoot to Thrill','AC/DC','im2','Iron Man aterriza en la Stark Expo.','O3Lhgirueb8','c39d0343790bfca0d23caf3678e17b657afbdfbc','0C80GCp0mMuBzLf3EAXqxv'],
+['Shoot to Thrill','AC/DC','im2','Iron Man aterriza en la Stark Expo.','O3Lhgirueb8','https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/9d/8f/04/9d8f0426-1376-24ab-5149-dd5697008c87/mzaf_9065934984675972331.plus.aac.p.m4a','0C80GCp0mMuBzLf3EAXqxv'],
 ['Blitzkrieg Bop','Ramones','hc','La escena del «Hey ho, let’s go».','8Mf09oKr8WQ','d4f97fda2b39126869d27a340970ec4a8ef59367','22ea9e9wspXjaR7qfqfsdS'],
 ['oh yeah?','Steve Lacy','bnd','El cierre de la película, con Nueva York de fondo.','51K-0vaUNU0','72b6457625435b7f64c345e86930e5f0071c559c','22NHkFYbgxB2Zirj29Gbp8'],
 ['Immigrant Song','Led Zeppelin','thor3','Thor desata todo su poder en plena batalla.','zJ9dFeZ5344','f50f3416ea0807503e172ba87a92d8047d4f95da','78lgmZwycJ3nzsdgmPPGNx'],
@@ -361,7 +361,8 @@ const aP=new Audio();
 for(const a of[aC,aP]){a.preload='auto';a.setAttribute('playsinline','');a.addEventListener('timeupdate',tick);a.addEventListener('loadedmetadata',tick);a.addEventListener('play',onPlay);a.addEventListener('pause',onPause);a.addEventListener('ended',onEnded);a.addEventListener('error',onErr)}
 const player=$('#player');
 function pState(st,msg){player.dataset.st=st;$('#pmsg').innerHTML=msg||''}
-function setTrack(q){stopAudio();AU.zero=0;AU.src='https://p.scdn.co/mp3-preview/'+q.pv;AU.el=AU.cors===false?aP:aC;AU.el.src=AU.src;AU.el.load();$('#bar').style.width='0';$('#tc').textContent='0:00';$('#td').textContent='0:30';pState('ready','Pulsa el botón para escuchar el fragmento.')}
+const pvUrl=pv=>/^https?:/.test(pv)?pv:'https://p.scdn.co/mp3-preview/'+pv;
+function setTrack(q){stopAudio();AU.zero=0;AU.src=pvUrl(q.pv);$('#pvsrc').textContent='Vista previa · '+(/itunes\.apple\.com/.test(AU.src)?'Apple Music':'Spotify');AU.el=AU.cors===false?aP:aC;AU.el.src=AU.src;AU.el.load();$('#bar').style.width='0';$('#tc').textContent='0:00';$('#td').textContent='0:30';pState('ready','Pulsa el botón para escuchar el fragmento.')}
 function ensureCtx(){if(AU.ctx)return;const C=window.AudioContext||window.webkitAudioContext;if(!C)return;try{AU.ctx=new C();AU.an=AU.ctx.createAnalyser();AU.an.fftSize=256;AU.an.smoothingTimeConstant=.8;AU.data=new Uint8Array(AU.an.frequencyBinCount);AU.an.connect(AU.ctx.destination)}catch(e){AU.ctx=null}}
 function playAudio(){const el=AU.el;if(!el||!AU.src)return;AU.want=true;ensureCtx();if(AU.ctx){if(AU.ctx.state!=='running')AU.ctx.resume().catch(()=>{});if(el===aC&&!AU.routed){try{AU.ctx.createMediaElementSource(aC).connect(AU.an);AU.routed=true}catch(e){}}}
   pauseVideo();if(el.ended)el.currentTime=0;el.volume=1;
@@ -509,7 +510,7 @@ addEventListener('resize',fxSize);fxSize();
 
 /* ---------- introducción ---------- */
 showRec();show('home');
-{const pr=new Audio();pr.preload='metadata';let done=false;const bad=()=>{if(!done){done=true;$('#warn').hidden=false}};pr.addEventListener('loadedmetadata',()=>{done=true});pr.addEventListener('error',bad);pr.src='https://p.scdn.co/mp3-preview/'+Q[0].pv;if(!/^https?:$/.test(location.protocol))bad()}
+{const pr=new Audio();pr.preload='metadata';let done=false;const bad=()=>{if(!done){done=true;$('#warn').hidden=false}};pr.addEventListener('loadedmetadata',()=>{done=true});pr.addEventListener('error',bad);pr.src=pvUrl(Q[0].pv);if(!/^https?:$/.test(location.protocol))bad()}
 const cine=$('#cine');const skip=()=>{cine.classList.add('done');setTimeout(()=>cine.remove(),900)};
 if(RM)skip();else{cine.addEventListener('click',skip);setTimeout(skip,2900)}
 window.__quiz={Q,M,S,options};
